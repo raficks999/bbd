@@ -1,0 +1,234 @@
+Claro. Vou montar exercícios focados exatamente no que você está estudando: MER (Modelo Entidade-Relacionamento) e MR (Modelo Relacional), com dificuldade intermediária e no máximo 6 entidades por exercício.
+
+A ideia é que você tente resolver primeiro desenhando o MER e depois faça a transformação para o MR, identificando PKs, FKs, atributos e tabelas de relacionamento.
+
+Exercício 1 — Biblioteca
+Uma biblioteca deseja informatizar o controle de empréstimos de livros.
+
+Cada livro possui ISBN, título, ano de publicação e quantidade de exemplares.
+Um livro pertence a uma única categoria, como Romance, Computação ou História.
+Uma categoria pode possuir vários livros.
+A biblioteca possui vários autores e um autor pode escrever vários livros.
+Um livro pode ter um ou mais autores.
+alunos podem realizar empréstimos.
+Cada empréstimo registra a data do empréstimo, a data prevista para devolução e a data efetiva da devolução.
+Um aluno pode realizar vários empréstimos, mas cada empréstimo pertence a um único aluno.
+Cada empréstimo é referente a um único livro.
+Tarefa:
+
+Identifique as entidades.
+Identifique os atributos de cada entidade.
+Identifique as chaves primárias.
+Identifique os relacionamentos e suas cardinalidades.
+Monte o MER.
+Transforme o MER em um MR, indicando PKs e FKs.
+Entidades esperadas: 5.
+
+Exercício 2 — Sistema de cursos
+Uma plataforma oferece cursos de programação.
+
+Cada curso possui código, nome, descrição e carga horária.
+Cada curso pertence a uma única categoria.
+Uma categoria pode possuir diversos cursos.
+Cada curso pode possuir vários professores.
+Um professor pode ministrar vários cursos.
+alunos podem se matricular em vários cursos.
+Um curso pode ter vários alunos matriculados.
+Para cada matrícula devem ser armazenadas a data da matrícula, o status e a nota final.
+Um professor possui código, nome e e-mail.
+Um aluno possui matrícula, nome, e-mail e data de nascimento.
+Tarefa:
+
+Modele o sistema utilizando MER e depois transforme-o em MR.
+
+Preste atenção principalmente ao relacionamento entre Aluno e Curso, pois ele possui atributos próprios.
+
+Entidades esperadas: 4.
+
+Exercício 3 — Clínica médica
+Uma clínica deseja armazenar informações sobre seus atendimentos.
+
+Cada médico possui CRM, nome, especialidade e telefone.
+Cada paciente possui CPF, nome, data de nascimento e telefone.
+Um médico pode atender vários pacientes.
+Um paciente pode ser atendido por vários médicos.
+Cada consulta possui data, horário, diagnóstico e observações.
+Uma consulta é realizada por exatamente um médico e pertence a exatamente um paciente.
+Cada médico trabalha em uma única especialidade, mas uma especialidade pode possuir vários médicos.
+Uma especialidade possui código e nome.
+Tarefa:
+
+Modele as entidades.
+Determine quais relacionamentos são 1:N e quais são N:N.
+Decida se "Consulta" deve ser uma entidade ou apenas um relacionamento.
+Faça o MER.
+Faça a transformação para o MR.
+Entidades esperadas: 4.
+
+Desafio: pense por que Consulta não deve ser simplesmente um relacionamento sem atributos.
+
+Exercício 4 — Loja virtual
+Uma loja virtual precisa controlar seus produtos e vendas.
+
+Cada cliente possui CPF, nome, e-mail e telefone.
+Um cliente pode realizar vários pedidos.
+Cada pedido pertence a um único cliente.
+Um pedido possui número, data e status.
+Um pedido pode conter vários produtos.
+Um produto pode aparecer em vários pedidos.
+Para cada produto dentro de um pedido deve ser armazenada a quantidade comprada e o preço praticado naquele momento.
+Cada produto possui código, nome, preço atual e estoque.
+Cada produto pertence a uma única categoria.
+Uma categoria pode possuir vários produtos.
+Tarefa:
+
+Faça o MER.
+Identifique todos os relacionamentos.
+Determine as cardinalidades.
+Transforme o MER em MR.
+Identifique onde será necessário criar uma tabela associativa.
+Determine as PKs e FKs.
+Entidades esperadas: 4.
+
+Ponto importante: o preço armazenado no item do pedido é diferente do preço atual do produto.
+
+Exercício 5 — Sistema de hotel
+Um hotel deseja controlar suas reservas.
+
+O hotel possui vários quartos.
+Cada quarto possui número, andar, capacidade e preço da diária.
+Cada quarto pertence a um único tipo de quarto.
+Um tipo pode ser "Standard", "Luxo" ou "Suíte".
+Um tipo de quarto pode estar associado a vários quartos.
+clientes podem realizar reservas.
+Um cliente pode possuir várias reservas.
+Cada reserva possui código, data de entrada, data de saída e status.
+Uma reserva pode incluir mais de um quarto.
+Um quarto pode aparecer em várias reservas, desde que os períodos não sejam conflitantes.
+Para cada quarto incluído em uma reserva, deve ser registrada a quantidade de hóspedes.
+Tarefa:
+
+Faça o MER e depois o MR.
+
+Você deverá descobrir:
+
+quais são as entidades;
+quais relacionamentos são N:N;
+quais atributos pertencem ao relacionamento;
+onde devem ficar as FKs;
+quais tabelas precisam ser criadas no modelo relacional.
+Entidades esperadas: 4.
+
+Exercício 6 — Universidade
+Uma universidade precisa controlar alunos, disciplinas e professores.
+
+Cada aluno possui matrícula, nome, CPF e curso.
+Cada curso possui código, nome e duração.
+Um curso possui vários alunos.
+Cada aluno pertence a um único curso.
+Cada disciplina possui código, nome e carga horária.
+Um curso possui várias disciplinas.
+Uma disciplina pode fazer parte de vários cursos.
+Cada professor possui código, nome e e-mail.
+Um professor pode ministrar várias disciplinas.
+Uma disciplina pode ser ministrada por vários professores.
+Os alunos podem se matricular nas disciplinas.
+Para cada matrícula devem ser armazenadas a data da matrícula, a nota e a frequência.
+Tarefa:
+
+Construa o MER e transforme-o para MR.
+
+Entidades esperadas: 4.
+
+Desafio: existem dois relacionamentos N:N diferentes nesse exercício. Identifique-os corretamente e determine quais informações devem ficar nas tabelas associativas.
+
+Exercício 7 — Sistema de delivery
+Uma empresa de delivery deseja informatizar seu sistema.
+
+Cada cliente possui código, nome, telefone e endereço.
+Um cliente pode fazer vários pedidos.
+Cada pedido possui código, data, horário e status.
+Um pedido pertence a um único cliente.
+Cada pedido pode conter vários produtos.
+Um produto pode aparecer em vários pedidos.
+Para cada produto em um pedido devem ser armazenados quantidade e preço de venda.
+Cada produto pertence a uma única categoria.
+Uma categoria pode possuir vários produtos.
+Cada pedido é entregue por um entregador.
+Um entregador pode realizar várias entregas.
+O entregador possui código, nome e telefone.
+Tarefa:
+
+Modele o sistema em MER e MR.
+
+Entidades esperadas: 5.
+
+Desafio extra: analise se "Entrega" precisa ser uma entidade própria ou se pode ser representada pelo relacionamento entre Pedido e Entregador.
+
+Exercício 8 — Empresa e projetos
+Uma empresa deseja controlar seus funcionários e projetos.
+
+Cada funcionário possui CPF, nome, salário e cargo.
+A empresa possui vários departamentos.
+Cada funcionário pertence a um único departamento.
+Um departamento possui vários funcionários.
+Cada departamento possui um gerente, que é um funcionário.
+Um gerente pode gerenciar apenas um departamento.
+A empresa possui vários projetos.
+Cada projeto possui código, nome, orçamento e prazo.
+Um projeto pode ter vários funcionários trabalhando nele.
+Um funcionário pode trabalhar em vários projetos.
+Para cada funcionário trabalhando em um projeto, deve ser armazenada a quantidade de horas trabalhadas.
+Tarefa:
+
+Faça o MER e depois o MR.
+
+Entidades esperadas: 4.
+
+Desafio: o relacionamento entre Departamento e Funcionário possui uma situação diferente do relacionamento entre Funcionário e Projeto. Identifique corretamente as cardinalidades.
+
+Exercício 9 — Rede social
+Uma pequena rede social precisa armazenar seus dados.
+
+Cada usuário possui ID, nome, e-mail e data de cadastro.
+Um usuário pode fazer várias publicações.
+Cada publicação pertence a um único usuário.
+Uma publicação possui ID, texto, data e horário.
+Usuários podem curtir publicações.
+Um usuário pode curtir várias publicações.
+Uma publicação pode receber curtidas de vários usuários.
+Um usuário pode seguir outros usuários.
+Um usuário pode seguir vários usuários e também ser seguido por vários usuários.
+Para cada usuário seguido, deve ser armazenada a data em que o relacionamento começou.
+Tarefa:
+
+Modele esse sistema.
+
+Entidades esperadas: 2.
+
+Atenção: apesar de possuir poucas entidades, esse exercício é propositalmente mais difícil por causa dos relacionamentos N:N e recursivos.
+
+Exercício 10 — Agência de viagens
+Uma agência de viagens deseja controlar seus pacotes turísticos.
+
+Cada cliente possui CPF, nome, telefone e e-mail.
+Cada pacote possui código, nome, descrição e preço.
+Um pacote pode incluir vários destinos.
+Um destino pode fazer parte de vários pacotes.
+Cada destino possui código, cidade, país e descrição.
+Para cada destino dentro de um pacote, deve ser armazenada a quantidade de dias de permanência.
+Clientes podem comprar vários pacotes.
+Um pacote pode ser comprado por vários clientes.
+Para cada compra deve ser armazenada a data da compra, quantidade de pessoas e valor pago.
+Cada pacote pertence a uma única categoria.
+Uma categoria pode possuir vários pacotes.
+Tarefa:
+
+Construa:
+
+O MER completo.
+As cardinalidades.
+O MR correspondente.
+As PKs.
+As FKs.
+As tabelas associativas necessárias.
